@@ -1,13 +1,13 @@
-const express = require("express");
-const cors = require("cors");
+const express = require("express")
+const cors = require("cors")
 
-const app = express();
+const authRoutes = require("./routes/authRoutes")
 
-app.use(cors());
-app.use(express.json());
+const app = express()
 
-app.get("/", (req, res) => {
-  res.send("Placement System API Running");
-});
+app.use(cors())
+app.use(express.json())
 
-module.exports = app;
+app.use("/api/auth", authRoutes)
+
+module.exports = app
